@@ -43,14 +43,14 @@ namespace SimpleCheckpoint
         {
             if (!_initialized) return;
             if (_playerObject == null) return;
-            if (Input.GetKeyDown(KeyCode.PageDown) || _buttonA.value)
+            if (Input.GetKeyDown(KeyCode.PageDown) || (_buttonA?.value ?? false))
             {
                 if (_savedPosition == null) return;
                 _playerObject.transform.position = (Vector3)_savedPosition;
                 _playerRigidbody.velocity = Vector3.zero;
                 LoggerInstance.Msg("Teleported!");
             }
-            if (Input.GetKeyDown(KeyCode.PageUp) || _buttonY.value)
+            if (Input.GetKeyDown(KeyCode.PageUp) || (_buttonY?.value ?? false))
             {
                 _savedPosition = _playerObject.transform.position;
                 LoggerInstance.Msg("Saved Position!" + _savedPosition.Value);
